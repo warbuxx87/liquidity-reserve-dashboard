@@ -57,25 +57,25 @@
           <b-row>
             <b-container fluid class="body-content">
               <b-row>
-                <b-col md="2">
+                <b-col md="2" class="pdr-0 pt-15">
                   <div class="est-content">
                     <div class="title-es-content">EST PORTFOLIO USD VALUE:</div>
-                    <div class="monney mb-20">$1,354,884.45</div>
+                    <div class="monney">$1,354,884.45</div>
                   </div>
                   <div class="est-content">
                     <div class="title-es-content">EST USD EARNINGS 24 hr:</div>
                     <div class="monney mb-20">$7,729.09</div>
                     <div class="title-es-content">CHANGE 24hr:</div>
-                    <div class="change-number mb-20">+12.22%</div>
+                    <div class="change-number">+12.22%</div>
                   </div>
                   <div class="est-content">
                     <div class="float-left mr-30">
                       <div class="title-es-content">RESERVES</div>
-                      <div class="monney mb-20">3</div>
+                      <div class="monney">3</div>
                     </div>
                     <div>
                       <div class="title-es-content">POOLS</div>
-                      <div class="monney mb-20">12</div>
+                      <div class="monney">12</div>
                     </div>
                   </div>
                 </b-col>
@@ -115,6 +115,10 @@
                                       Omise GO
                                     </span>
                                   </span>
+                                  <span
+                                    class="address-in-content float-right"
+                                    >{{ addressWallet }}</span
+                                  >
                                   <div class="clearfix"></div>
                                   <div class="est-value">
                                     $9344.44
@@ -163,7 +167,7 @@
                                     hide-footer
                                     hide-header
                                     centered
-                                    ref="my-modal"
+                                    ref="modal-add-new"
                                     title="Using Component Methods"
                                     id="modal-add"
                                   >
@@ -174,11 +178,11 @@
                                       </span>
                                     </div>
                                     <div class="content-modal">
-                                      <b-form v-if="!isShow">
+                                      <b-form v-if="isShow == 'form-add'">
                                         <b-form-group
                                           class="text-label text-left"
                                           label="AVAILABLE DAI BALANCE"
-                                          label-for="input-1"
+                                          label-for="daiBlance"
                                         >
                                           <b-form-input
                                             class="value-available"
@@ -190,9 +194,10 @@
                                         <b-form-group
                                           class="text-label text-left input-rlt"
                                           label="ENTER FUNDING AMOUNT"
-                                          label-for="input-1"
+                                          label-for="fundingAmount"
                                         >
                                           <b-form-input
+                                            v-model="enterMoney"
                                             class="enter-money"
                                             type="text"
                                             placeholder="0.00"
@@ -203,13 +208,14 @@
                                           </b-button>
                                         </b-form-group>
                                         <b-form-group
+                                          v-model="unclockDate"
                                           class="text-label text-left"
                                           label="SELECT UNLOCK DATE"
-                                          label-for="input-3"
+                                          label-for="unclockDate"
                                         >
                                           <div
                                             class="choose-date"
-                                            @click="toggleCalendar()"
+                                            @click="showCalendar"
                                           >
                                             <span>{{ dayChoose }}</span>
                                             <b-img
@@ -218,8 +224,15 @@
                                           </div>
                                         </b-form-group>
                                         <b-button
+                                          v-if="!enterMoney && !unclockDate"
+                                          class="btn-submit btn-modal-disable"
+                                        >
+                                          CREATE POOL
+                                        </b-button>
+                                        <b-button
+                                          v-else
                                           class="btn-submit btn-modal-add-new"
-                                          type="submit"
+                                          @click="loading"
                                         >
                                           CREATE POOL
                                         </b-button>
@@ -230,7 +243,7 @@
                                           Cancel
                                         </b-button>
                                       </b-form>
-                                      <div v-if="isShow">
+                                      <div v-if="isShow == 'calendar'">
                                         <FunctionalCalendar
                                           :is-dark="true"
                                           :is-date-picker="true"
@@ -239,10 +252,26 @@
                                         ></FunctionalCalendar>
                                         <b-button
                                           class="btn-cancel"
-                                          @click="toggleCalendar()"
+                                          @click="backForm()"
                                         >
                                           Back
                                         </b-button>
+                                      </div>
+                                      <div
+                                        v-if="isShow == 'loading'"
+                                        class="processing"
+                                      >
+                                        <div>
+                                          <div class="title-process">
+                                            Processing Transaction
+                                          </div>
+                                          <div class="address-transaction">
+                                            0xbj39....1ea401
+                                          </div>
+                                          <loadingPopup
+                                            :quality="4"
+                                          ></loadingPopup>
+                                        </div>
                                       </div>
                                     </div>
                                   </b-modal>
@@ -256,6 +285,7 @@
                                         v-if="!row.item.btn"
                                         size="sm"
                                         class="btn-claim float-right"
+                                        @click="showModalClaim"
                                       >
                                         CLAIM
                                       </b-button>
@@ -299,12 +329,18 @@
                                 <div class="info-value">
                                   <div class="value float-left">120,000.34</div>
                                   <span class="acronym-name">
-                                    OMG |
+                                    OMG
+                                    <span class="line-vertical-14">|</span>
                                     <span class="el-name"> Omise GO</span>
                                   </span>
+                                  <span
+                                    class="address-in-content float-right"
+                                    >{{ addressWallet }}</span
+                                  >
                                   <div class="clearfix"></div>
                                   <div class="est-value">
-                                    $9344.44 |
+                                    $9344.44
+                                    <span class="line-vertical-14">|</span>
                                     <span class="text-est"> EST USD VALUE</span>
                                   </div>
                                 </div>
@@ -330,8 +366,6 @@
                                   <div class="clearfix"></div>
                                   <chart :options="chartOptionsLine"></chart>
                                 </div>
-                                <div class="clearfix"></div>
-                                <chart :options="chartOptionsLine"></chart>
                               </div>
                             </template>
                           </b-card-text>
@@ -362,9 +396,14 @@
                                 <div class="info-value">
                                   <div class="value float-left">120,000.34</div>
                                   <span class="acronym-name">
-                                    OMG |
+                                    OMG
+                                    <span class="line-vertical-14">|</span>
                                     <span class="el-name"> Omise GO</span>
                                   </span>
+                                  <span
+                                    class="address-in-content float-right"
+                                    >{{ addressWallet }}</span
+                                  >
                                   <div class="clearfix"></div>
                                   <div class="est-value">
                                     $9344.44
@@ -394,8 +433,6 @@
                                   <div class="clearfix"></div>
                                   <chart :options="chartOptionsLine"></chart>
                                 </div>
-                                <div class="clearfix"></div>
-                                <chart :options="chartOptionsLine"></chart>
                               </div>
                             </template>
                           </b-card-text>
@@ -426,11 +463,18 @@
                                 <div class="info-value">
                                   <div class="value float-left">120,000.34</div>
                                   <span class="acronym-name">
-                                    OMG |<span class="el-name"> Omise GO</span>
+                                    OMG
+                                    <span class="line-vertical-14">|</span>
+                                    <span class="el-name"> Omise GO</span>
                                   </span>
+                                  <span
+                                    class="address-in-content float-right"
+                                    >{{ addressWallet }}</span
+                                  >
                                   <div class="clearfix"></div>
                                   <div class="est-value">
-                                    $9344.44 |
+                                    $9344.44
+                                    <span class="line-vertical-14">|</span>
                                     <span class="text-est"> EST USD VALUE</span>
                                   </div>
                                 </div>
@@ -452,11 +496,10 @@
                                         + $12,333.12
                                       </div>
                                     </div>
+                                    <div class="clearfix"></div>
                                   </div>
                                   <chart :options="chartOptionsLine"></chart>
                                 </div>
-                                <div class="clearfix"></div>
-                                <chart :options="chartOptionsLine"></chart>
                               </div>
                             </template>
                           </b-card-text>
@@ -486,12 +529,18 @@
                                 <div class="info-value">
                                   <div class="value float-left">120,000.34</div>
                                   <span class="acronym-name">
-                                    OMG |
+                                    OMG
+                                    <span class="line-vertical-14">|</span>
                                     <span class="el-name"> Omise GO</span>
                                   </span>
+                                  <span
+                                    class="address-in-content float-right"
+                                    >{{ addressWallet }}</span
+                                  >
                                   <div class="clearfix"></div>
                                   <div class="est-value">
-                                    $9344.44 |
+                                    $9344.44
+                                    <span class="line-vertical-14">|</span>
                                     <span class="text-est"> EST USD VALUE</span>
                                   </div>
                                 </div>
@@ -517,8 +566,6 @@
                                   <div class="clearfix"></div>
                                   <chart :options="chartOptionsLine"></chart>
                                 </div>
-                                <div class="clearfix"></div>
-                                <chart :options="chartOptionsLine"></chart>
                               </div>
                             </template>
                           </b-card-text>
@@ -532,25 +579,101 @@
           </b-row>
         </b-col>
       </b-row>
-      <!-- <loadingPopup :quality="4"></loadingPopup> -->
     </b-container>
+    <div class="version">Version: {{ version }}</div>
+    <b-modal
+      hide-footer
+      hide-header
+      centered
+      ref="modal-claim"
+      title="Using Component Methods"
+      id="modal-add"
+    >
+      <div class="head-modal">
+        <b-img src="/img/dai.svg"></b-img>
+        <span class="title-popup">
+          CLAIM ADD DAI POOL
+        </span>
+      </div>
+      <div class="content-modal content-modal-claim">
+        <b-form>
+          <b-form-group
+            class="text-label text-left"
+            label="TOTAL CLAIMABLE OMG BALANCE"
+            label-for="totalClaim"
+          >
+            <b-form-input
+              class="value-available"
+              type="text"
+              value="10,332.78"
+              readonly
+            ></b-form-input>
+          </b-form-group>
+          <b-form-group
+            class="text-label text-left"
+            label="SELECT WALLET"
+            label-for="selectWallet"
+          >
+            <div class="select-relative">
+              <b-form-select class="select-wallet"></b-form-select>
+              <b-img src="/img/arrow-down-sign-to-navigate.png"></b-img>
+            </div>
+          </b-form-group>
+          <b-form-group
+            class="text-label text-left"
+            label="SUMMARY"
+            label-for="summary"
+          >
+            <div class="line-horizontal"></div>
+            <div class="wrap-summary">
+              <div>
+                <label class="">Initial Pool Size:</label>
+                <span>101,600.20</span>
+              </div>
+              <div>
+                <label>Token Earnings:</label>
+                <span>16.232.12</span>
+              </div>
+              <div>
+                <label>Total % Gains:</label>
+                <span class="percent">21:59%</span>
+              </div>
+            </div>
+          </b-form-group>
+          <b-button class="btn-claim" @click="loading">
+            CLAIM BALANCE
+          </b-button>
+          <b-button class="btn-cancel" @click="hideModalClaim()">
+            Cancel
+          </b-button>
+        </b-form>
+      </div>
+    </b-modal>
   </div>
 </template>
 <script>
 import Web3 from "web3";
 import { FunctionalCalendar } from "vue-functional-calendar";
+import loadingPopup from "../../components/loading-popup/index";
+import { mapState, mapActions } from "vuex";
+
+const currentVersion = require("../../../package.json").version;
 const moment = require("moment");
 export default {
   name: "dashboard",
   components: {
-    FunctionalCalendar
+    FunctionalCalendar,
+    loadingPopup
   },
   data() {
     return {
-      isShow: false,
+      version: currentVersion,
+      isShow: "form-add",
       isConnect: false,
       addressWallet: "",
       dayChoose: "",
+      enterMoney: null,
+      unclockDate: null,
       chartOptionsLine: {
         grid: {
           left: 0,
@@ -642,25 +765,53 @@ export default {
         "..." +
         addressWallet.substr(addressWallet.length - 4, 4);
       this.isConnect = true;
+      window.web3 = new Web3(window.web3.currentProvider);
+      this.INIT_APP(window.web3);
+    }
+  },
+  computed: {
+    ...mapState("ContractController", [
+      "currentNetwork",
+      "account",
+      "alkemiNetwork"
+    ])
+  },
+  watch: {
+    alkemiNetwork: function(value) {
+      if (value) this.LOAD_LIQUIDITY_RESERVES();
     }
   },
   methods: {
+    ...mapActions("ContractController", [
+      "INIT_APP",
+      "LOAD_LIQUIDITY_RESERVES"
+    ]),
     connectWallet() {
       if (window.ethereum) {
         window.web3 = new Web3(window.ethereum);
         try {
           window.ethereum.enable().then(addressWallet => {
+            this.INIT_APP(window.web3);
             this.addressWallet =
               addressWallet[0].substr(0, 4) +
               "..." +
               addressWallet[0].substr(addressWallet[0].length - 4, 4);
+            console.log(this.addressWallet);
             this.isConnect = true;
           });
         } catch (error) {
           console.log(error);
+          window.web3 = new Web3(
+            new Web3.providers.HttpProvider(
+              "https://rinkeby.infura.io/v3/816cc7a6308448dbbaf46ac5488507cf"
+            )
+          );
+          this.INIT_APP(window.web3);
         }
       } else if (window.web3) {
-        // window.web3 = new Web3(web3.currentProvider);
+        console.log("Running legacy web3 provider");
+        //window.web3 = new Web3(web3.currentProvider);
+        //this.INIT_APP(window.web3);
       } else {
         console.log(
           "Non-Ethereum browser detected. You should consider trying MetaMask!"
@@ -669,20 +820,37 @@ export default {
     },
     /* eslint-enable */
     showModal() {
-      this.$refs["my-modal"].show();
+      this.$refs["modal-add-new"].show();
     },
     hideModal() {
-      this.$refs["my-modal"].hide();
+      this.$refs["modal-add-new"].hide();
     },
-    toggleCalendar() {
-      this.isShow = !this.isShow;
+    showModalClaim() {
+      this.$refs["modal-claim"].show();
+    },
+    hideModalClaim() {
+      this.$refs["modal-claim"].hide();
+    },
+    showCalendar() {
+      this.isShow = "calendar";
+    },
+    backForm() {
+      this.isShow = "form-add";
     },
     clickDay(data) {
       if (data.date) {
         this.dayChoose = moment(data.date, "DD/MM/YYYY").format("DD MMM YYYY");
-        this.isShow = false;
+        this.isShow = "form-add";
       }
       return false;
+    },
+    loading() {
+      this.isShow = "loading";
+      setTimeout(() => {
+        this.isShow = "form-add";
+        return this.hideModal();
+      }, 4000);
+      // clearTimeout(timerid);
     }
   }
 };
