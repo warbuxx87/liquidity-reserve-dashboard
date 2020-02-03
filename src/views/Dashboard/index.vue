@@ -203,7 +203,7 @@
                                             row.item.lockingPeriod.toNumber()
                                           ) | formatDate
                                         }}
-                                      
+
                                       </div>
                                     </template>
                                       <template v-slot:cell(createdAt)="row">
@@ -864,12 +864,12 @@ export default {
       if (window.ethereum) {
         window.web3 = new Web3(window.ethereum);
         try {
-         
+
           window.ethereum.enable().then(addressWallet => {
             this.INIT_APP(window.web3)
             .then(result=>{
               console.log(result)
-              this.LOAD_PROVIDER_LIQUIDITY_RESERVES();  
+              this.LOAD_PROVIDER_LIQUIDITY_RESERVES();
             })
             this.addressWallet =
               addressWallet[0].substr(0, 4) +
@@ -891,7 +891,7 @@ export default {
             )
           );
           this.INIT_APP(window.web3);
-          
+
         }
       } else if (window.web3) {
         console.log("Running legacy web3 provider");
@@ -936,7 +936,7 @@ export default {
         lockingPricePosition: parseFloat(this.lockPricePosition),
         depositAmount: depositAmount
       });
-      
+
       this.hideModal();
     },
     claimReserve(reserve) {
@@ -1015,9 +1015,9 @@ export default {
               this.GET_PRICE_COIN({
                 name: this.data[0].name
               }).then(res => {
-                this.data[0].estUSD = this.data[0].total * res.data.last;
+                this.data[0].estUSD = this.data[0].total * res.data.DAI.USD;
                 this.data[0].estFluctuation =
-                  this.data[0].fluctuation * res.data.last;
+                  this.data[0].fluctuation * res.data.DAI.USD;
               });
             }
             break;
@@ -1031,8 +1031,6 @@ export default {
               this.estPortfolio +
               (parseFloat(reserve.deposited) *
               this.priceCoin[`${this.data[1].name}/${this.unitCoin}`]);
-              console.log(this.estPortfolio, '2222', (parseFloat(reserve.deposited) *
-              this.priceCoin[`${this.data[1].name}/${this.unitCoin}`]));
             this.estEarnings =
               this.estEarnings +
               parseFloat(reserve.earned) *
@@ -1048,9 +1046,9 @@ export default {
               this.GET_PRICE_COIN({
                 name: this.data[1].name
               }).then(res => {
-                this.data[1].estUSD = this.data[1].total * res.data.last;
+                this.data[1].estUSD = this.data[1].total * res.data.USDC.USD;
                 this.data[1].estFluctuation =
-                  this.data[1].fluctuation * res.data.last;
+                  this.data[1].fluctuation * res.data.USDC.USD;
               });
             }
             break;
@@ -1060,14 +1058,15 @@ export default {
             this.data[2].total += parseFloat(reserve.totalBalance);
             this.data[2].assetEarning += parseFloat(reserve.earned);
             providerReservesETH.push(reserve);
-            // this.estPortfolio =
-            //   this.estPortfolio +
-            //   parseFloat(reserve.deposited) *
-            //   this.priceCoin[`${this.data[2].name}/${this.unitCoin}`];
-            // this.estEarnings =
-            //   this.estEarnings +
-            //   (parseFloat(reserve.earned) *
-            //   this.priceCoin[`${this.data[2].name}/${this.unitCoin}`]);
+            this.estPortfolio =
+            this.estPortfolio =
+              this.estPortfolio +
+              (parseFloat(reserve.deposited) *
+              this.priceCoin[`${this.data[2].name}/${this.unitCoin}`]);
+            this.estEarnings =
+              this.estEarnings +
+              parseFloat(reserve.earned) *
+              this.priceCoin[`${this.data[2].name}/${this.unitCoin}`];
             if (this.priceCoin[`${this.data[2].name}/${this.unitCoin}`]) {
               this.data[2].estUSD =
                 this.data[2].total *
@@ -1079,9 +1078,9 @@ export default {
               this.GET_PRICE_COIN({
                 name: this.data[2].name
               }).then(res => {
-                this.data[2].estUSD = this.data[2].total * res.data.last;
+                this.data[2].estUSD = this.data[2].total * res.data.ETH.USD;
                 this.data[2].estFluctuation =
-                  this.data[2].fluctuation * res.data.last;
+                  this.data[2].fluctuation * res.data.ETH.USD;
               });
             }
             break;
@@ -1091,14 +1090,14 @@ export default {
             this.data[3].total += parseFloat(reserve.totalBalance);
             this.data[3].assetEarning += parseFloat(reserve.earned);
             providerReservesRep.push(reserve);
-            // this.estPortfolio =
-            //   this.estPortfolio +
-            //   parseFloat(reserve.deposited) *
-            //   this.priceCoin[`${this.data[3].name}/${this.unitCoin}`];
-            // this.estEarnings =
-            //   this.estEarnings +
-            //   (parseFloat(reserve.earned) *
-            //   this.priceCoin[`${this.data[3].name}/${this.unitCoin}`]);
+            this.estPortfolio =
+              this.estPortfolio +
+              (parseFloat(reserve.deposited) *
+              this.priceCoin[`${this.data[3].name}/${this.unitCoin}`]);
+            this.estEarnings =
+              this.estEarnings +
+              parseFloat(reserve.earned) *
+              this.priceCoin[`${this.data[3].name}/${this.unitCoin}`];
             if (this.priceCoin[`${this.data[3].name}/${this.unitCoin}`]) {
               this.data[3].estUSD =
                 this.data[3].total *
@@ -1110,9 +1109,9 @@ export default {
               this.GET_PRICE_COIN({
                 name: this.data[3].name
               }).then(res => {
-                this.data[3].estUSD = this.data[3].total * res.data.last;
+                this.data[3].estUSD = this.data[3].total * res.data.REP.USD;
                 this.data[3].estFluctuation =
-                  this.data[3].fluctuation * res.data.last;
+                  this.data[3].fluctuation * res.data.REP.USD;
               });
             }
             break;
@@ -1122,14 +1121,14 @@ export default {
             this.data[4].total += parseFloat(reserve.totalBalance);
             this.data[4].assetEarning += parseFloat(reserve.earned);
             providerReservesWbtc.push(reserve);
-            // this.estPortfolio =
-            //   this.estPortfolio +
-            //   parseInt(reserve.deposited) *
-            //   this.priceCoin[`${this.data[3].name}/${this.unitCoin}`];
-            // this.estEarnings =
-            //   this.estEarnings +
-            //   (parseInt(reserve.earned) *
-            //   this.priceCoin[`${this.data[3].name}/${this.unitCoin}`]);
+            this.estPortfolio =
+              this.estPortfolio +
+              (parseFloat(reserve.deposited) *
+              this.priceCoin[`${this.data[4].name}/${this.unitCoin}`]);
+            this.estEarnings =
+              this.estEarnings +
+              parseFloat(reserve.earned) *
+              this.priceCoin[`${this.data[4].name}/${this.unitCoin}`];
             if (this.priceCoin[`${this.data[4].name}/${this.unitCoin}`]) {
               this.data[4].estUSD =
                 this.data[4].total *
@@ -1141,9 +1140,9 @@ export default {
               this.GET_PRICE_COIN({
                 name: this.data[4].name
               }).then(res => {
-                this.data[4].estUSD = this.data[4].total * res.data.last;
+                this.data[4].estUSD = this.data[4].total * res.data.WBTC.USD;
                 this.data[4].estFluctuation =
-                  this.data[4].fluctuation * res.data.last;
+                  this.data[4].fluctuation * res.data.WBTC.USD;
               });
             }
             break;
@@ -1151,7 +1150,7 @@ export default {
             break;
         }
       });
-      
+
       this.data[0].providerReserves = providerReservesDai;
       this.data[1].providerReserves = providerReservesUSDC;
       this.data[2].providerReserves = providerReservesETH;
@@ -1220,7 +1219,7 @@ export default {
        this.selectedAsset = item;
       if(window.web3.currentProvider.selectedAddress){
         await this.GET_TOKEN_BALANCE({
-          web3: window.web3, 
+          web3: window.web3,
           erc20: item.erc20Token
         });
       }
