@@ -101,7 +101,7 @@
                                 </div>
                               </div>
                               <div class="content-mid">
-                                {{ item.total }}
+                                {{ item.total | formatNumber }}
                                 <div class="cost">{{ item.estUSD | formatMoney }}</div>
                               </div>
                               <div class="content-mid">
@@ -832,7 +832,21 @@ export default {
     },
     formatNumber: value => {
       if (value) {
-        return value;
+        accounting.settings = {
+        currency: {
+            symbol: "+",
+            decimal: ".",
+            thousand: ",",
+            precision: 2,
+            format: "%s%v"
+          },
+        number: {
+          precision: 2,
+          thousand: ",",
+          decimal: "."
+        }
+      };
+        return accounting.formatNumber(value);
       }
       return "-";
     },
