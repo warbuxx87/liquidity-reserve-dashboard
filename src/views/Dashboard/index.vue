@@ -471,6 +471,8 @@
 <script>
 import { mapActions, mapState, mapMutations } from "vuex";
 import Web3 from "web3";
+import Web3Connect from "web3connect";
+import Portis from "@portis/web3";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
@@ -860,11 +862,10 @@ export default {
       "SET_PROVIDER_LIQUIDITY_RESERVE"
     ]),
     async connectWallet() {
-       this.selectWallet(this.data[0]);
-      if (window.ethereum) {
+      this.selectWallet(this.data[0]);
+      /*if (window.ethereum) {
         window.web3 = new Web3(window.ethereum);
         try {
-         
           window.ethereum.enable().then(addressWallet => {
             this.INIT_APP(window.web3)
             .then(result=>{
@@ -891,7 +892,6 @@ export default {
             )
           );
           this.INIT_APP(window.web3);
-          
         }
       } else if (window.web3) {
         console.log("Running legacy web3 provider");
@@ -901,7 +901,28 @@ export default {
         console.log(
           "Non-Ethereum browser detected. You should consider trying MetaMask!"
         );
-      }
+      }*/
+
+      const providerOptions = {
+        portis : {
+          package: Portis, // required
+          options: {
+            id: "2c866dc7-5daa-4ebd-8e66-e8cdbdfbe23b" // required
+          }
+        }
+      };
+
+      const web3Connect = new Web3Connect.Core({
+        network: "rinkeby", // optional
+        cacheProvider: false, // optional
+        providerOptions // required
+      });
+
+      const provider = await web3Connect.connect();
+
+      const web = new Web3(provider);
+
+      this.INIT_APP(web);
     },
     createReserve() {
       let depositAmount = 0;
