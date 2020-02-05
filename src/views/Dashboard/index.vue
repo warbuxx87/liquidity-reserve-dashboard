@@ -474,6 +474,7 @@ import Web3 from "web3";
 import Web3Connect from "web3connect";
 import Portis from "@portis/web3";
 import Fortmatic from "fortmatic";
+import Squarelink from "squarelink";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
@@ -677,6 +678,12 @@ export default {
         package: Fortmatic, // required
         options: {
           key: process.env.FORTMATIC_KEY // required
+        }
+      },
+      squarelink: {
+        package: Squarelink, // required
+        options: {
+          id: process.env.VUE_APP_SQUARELINK_KEY // required
         }
       }
     };

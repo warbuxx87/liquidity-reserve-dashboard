@@ -20,6 +20,7 @@
     "fortmatic": "^1.1.3",
     "jquery": "^3.4.1",
     "npm-version": "^1.1.0",
+    "squarelink": "^1.1.4",
     "truffle-contract": "^4.0.31",
     "vue": "^2.6.11",
     "vue-echarts": "^4.1.0",
