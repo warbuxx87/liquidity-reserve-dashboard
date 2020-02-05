@@ -473,6 +473,7 @@ import { mapActions, mapState, mapMutations } from "vuex";
 import Web3 from "web3";
 import Web3Connect from "web3connect";
 import Portis from "@portis/web3";
+import Fortmatic from "fortmatic";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
@@ -669,7 +670,13 @@ export default {
       portis : {
         package: Portis, // required
         options: {
-          id: "2c866dc7-5daa-4ebd-8e66-e8cdbdfbe23b" // required
+          id: process.env.VUE_APP_PORTIS_ID // required
+        }
+      },
+      fortmatic: {
+        package: Fortmatic, // required
+        options: {
+          key: process.env.FORTMATIC_KEY // required
         }
       }
     };
