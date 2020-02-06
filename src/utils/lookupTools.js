@@ -1,5 +1,5 @@
-const getNetIdString = () => {
-  return window.web3.eth.net.getId().then(id => {
+const getNetIdString = (web3) => {
+  return web3.eth.net.getId().then(id => {
     switch (id) {
       case 1:
         return "Main Ethereum Network";
@@ -18,8 +18,8 @@ const getNetIdString = () => {
   });
 };
 
-const getEtherscanAddress = () => {
-  return window.web3.eth.net
+const getEtherscanAddress = (web3) => {
+  return web3.eth.net
     .getId()
     .then(id => {
       switch (id) {

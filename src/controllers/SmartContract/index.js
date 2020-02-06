@@ -52,11 +52,11 @@ const actions = {
     });
   },
 
-  [actionType.GET_CURRENT_NETWORK]: function({ commit }) {
-    getNetIdString().then(currentNetwork => {
+  [actionType.GET_CURRENT_NETWORK]: function({ commit }, web3) {
+    getNetIdString(web3).then(currentNetwork => {
       commit(mutationType.SET_CURRENT_NETWORK, currentNetwork);
     });
-    getEtherscanAddress().then(etherscanBase => {
+    getEtherscanAddress(web3).then(etherscanBase => {
       commit(mutationType.SET_ETHERSCAN_NETWORK, etherscanBase);
     });
   },
@@ -70,7 +70,7 @@ const actions = {
     });
     console.log("set");
 
-    dispatch(actionType.GET_CURRENT_NETWORK);
+    dispatch(actionType.GET_CURRENT_NETWORK, web3);
 
     let accounts = await web3.eth.getAccounts();
     let account = accounts[0];

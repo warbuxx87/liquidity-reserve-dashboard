@@ -471,6 +471,8 @@
 <script>
 import { mapActions, mapState, mapMutations } from "vuex";
 import Web3 from "web3";
+import Web3Connect from "web3connect";
+import Portis from "@portis/web3";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
@@ -486,6 +488,8 @@ export default {
   },
   data() {
     return {
+      web3Connect: null,
+      web3 : null,
       dateNow : null,
       version: currentVersion,
       isShow: "form-add",
@@ -661,14 +665,31 @@ export default {
     };
   },
   async created() {
+    const providerOptions = {
+      portis : {
+        package: Portis, // required
+        options: {
+          id: "2c866dc7-5daa-4ebd-8e66-e8cdbdfbe23b" // required
+        }
+      }
+    };
+
+    this.web3Connect = new Web3Connect.Core({
+      network: "rinkeby", // optional
+      cacheProvider: true, // optional
+      providerOptions // required
+    });
+    
     this.dateNow = moment().format('DD/MM/YYYY');
     this.data.map(item => {
       this.GET_PRICE_COIN({
         name: item.name
       });
     });
-    if (window.web3.currentProvider.selectedAddress) {
-      var addressWallet = window.web3.currentProvider.selectedAddress;
+    if (this.web3Connect.cachedProvider) {
+      this.connectWallet();
+
+      /*var addressWallet = this.web3.currentProvider.selectedAddress;
       this.addressWallet =
         addressWallet.substr(0, 4) +
         "..." +
@@ -676,7 +697,29 @@ export default {
       this.isConnect = true;
       window.web3 = new Web3(window.web3.currentProvider);
 
-      await this.INIT_APP(window.web3);
+      await this.INIT_APP(this.web3);
+
+      this.selectWallet(this.data[0]);
+      await this.LOAD_PROVIDER_LIQUIDITY_RESERVES();
+      //await this.getProviderReserves();
+      console.log("provider liquidity reserves");
+      console.log(this.providerLiquidityReserves);
+      console.log("provider liquidity reserves details");
+      console.log(this.providerReservesDetails);*/
+    }
+    else {
+      this.selectWallet(this.data[0]);
+    }
+    /*if (this.web3.currentProvider.selectedAddress) {
+      var addressWallet = this.web3.currentProvider.selectedAddress;
+      this.addressWallet =
+        addressWallet.substr(0, 4) +
+        "..." +
+        addressWallet.substr(addressWallet.length - 4, 4);
+      this.isConnect = true;
+      window.web3 = new Web3(window.web3.currentProvider);
+
+      await this.INIT_APP(this.web3);
 
       this.selectWallet(this.data[0]);
       await this.LOAD_PROVIDER_LIQUIDITY_RESERVES();
@@ -688,7 +731,7 @@ export default {
     }
     else{
       this.selectWallet(this.data[0]);
-    }
+    }*/
   },
   computed: {
     ...mapState("ContractController", [
@@ -860,11 +903,9 @@ export default {
       "SET_PROVIDER_LIQUIDITY_RESERVE"
     ]),
     async connectWallet() {
-       this.selectWallet(this.data[0]);
-      if (window.ethereum) {
+      /*if (window.ethereum) {
         window.web3 = new Web3(window.ethereum);
         try {
-         
           window.ethereum.enable().then(addressWallet => {
             this.INIT_APP(window.web3)
             .then(result=>{
@@ -891,7 +932,6 @@ export default {
             )
           );
           this.INIT_APP(window.web3);
-          
         }
       } else if (window.web3) {
         console.log("Running legacy web3 provider");
@@ -901,27 +941,54 @@ export default {
         console.log(
           "Non-Ethereum browser detected. You should consider trying MetaMask!"
         );
-      }
+      }*/
+
+      const provider = await this.web3Connect.connect();
+
+      this.web3 = new Web3(provider);
+
+      this.selectWallet(this.data[0]);
+
+      this.web3.eth.getAccounts().then(addressWallet => {
+        console.log(addressWallet);
+
+        this.INIT_APP(this.web3).then(result=>{
+          console.log(result)
+          this.LOAD_PROVIDER_LIQUIDITY_RESERVES();  
+        });
+
+        this.addressWallet =
+          addressWallet[0].substr(0, 4) +
+          "..." +
+          addressWallet[0].substr(addressWallet[0].length - 4, 4);
+          console.log(this.addressWallet);
+          this.isConnect = true;
+          this.web3.eth
+            .getBalance(addressWallet[0])
+            .then(coins => {
+              this.walletAssetBalance = coins;
+            });
+      });
     },
     createReserve() {
       let depositAmount = 0;
       if(this.selectedAsset.erc20Token == this.data[1].erc20Token) {
         depositAmount = (
-          window.web3.utils.toWei(this.amountToDeposit.toString(), "ether") / 10**12).toString();
+          this.web3.utils.toWei(this.amountToDeposit.toString(), "ether") / 10**12).toString();
       }
       else if(this.selectedAsset.erc20Token == this.data[4].erc20Token) {
         depositAmount = (
-          window.web3.utils.toWei(this.amountToDeposit.toString(), "ether") / 10**10).toString();
+          this.web3.utils.toWei(this.amountToDeposit.toString(), "ether") / 10**10).toString();
       }
       else {
-        depositAmount = window.web3.utils.toWei(
+        depositAmount = this.web3.utils.toWei(
           this.amountToDeposit.toString(),
           "ether"
         );
       }
 
       this.CREATE_LIQUIDITY_RESERVE({
-        web3: window.web3,
+        web3: this.web3,
         linkToken: "0x01BE23585060835E02B77ef475b0Cc51aA1e0709",
         beneficiary: "0x0000000000000000000000000000000000000000",
         erc20Token: this.selectedAsset.erc20Token,
@@ -929,7 +996,7 @@ export default {
         lockingPeriod: moment(this.dayChoose, "DD-MM-YYYY")
           .unix()
           .toString(),
-        lockingPrice: window.web3.utils.toWei(
+        lockingPrice: this.web3.utils.toWei(
           this.lockPrice.toString(),
           "ether"
         ),
@@ -944,14 +1011,14 @@ export default {
       console.log(reserve);
 
       this.CLAIM_LIQUIDITY_RESERVE({
-        web3: window.web3,
+        web3: this.web3,
         reserveAddress: reserve.address,
-        amount: window.web3.utils.toWei(this.amountToWithdraw, "ether"),
+        amount: this.web3.utils.toWei(this.amountToWithdraw, "ether"),
         oracle: "0x7AFe1118Ea78C1eae84ca8feE5C65Bc76CcF879e",
-        jobId: window.web3.utils.fromAscii("0e9e244b9c374cd1a5c714caf25b0be5"),
+        jobId: this.web3.utils.fromAscii("0e9e244b9c374cd1a5c714caf25b0be5"),
         tokenSymbol: reserve.assetSymbol,
         market: "USD",
-        oraclePayment: window.web3.utils.toWei("1", "ether"),
+        oraclePayment: this.web3.utils.toWei("1", "ether"),
       });
 
       this.hideModalClaim();
@@ -975,7 +1042,7 @@ export default {
 
       for (let i = 0; i < this.providerLiquidityReserves.length; i++) {
         await this.GET_RESERVE_DETAILS({
-          web3: window.web3,
+          web3: this.web3,
           reserveAddress: this.providerLiquidityReserves[i]
         });
       }
@@ -1217,10 +1284,10 @@ export default {
       this.amountToWithdraw = maxAmount;
     },
     async selectWallet(item)  {
-       this.selectedAsset = item;
-      if(window.web3.currentProvider.selectedAddress){
+      this.selectedAsset = item;
+      if(this.web3Connect.cachedProvider){
         await this.GET_TOKEN_BALANCE({
-          web3: window.web3, 
+          web3: this.web3, 
           erc20: item.erc20Token
         });
       }
