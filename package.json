@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@portis/web3": "^2.0.0-beta.54",
+    "@toruslabs/torus-embed": "^0.2.14",
     "accounting": "^0.4.1",
     "axios": "^0.19.2",
     "bootstrap": "^4.4.1",
