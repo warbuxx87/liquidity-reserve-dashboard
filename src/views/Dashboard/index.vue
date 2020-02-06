@@ -473,6 +473,7 @@ import { mapActions, mapState, mapMutations } from "vuex";
 import Web3 from "web3";
 import Web3Connect from "web3connect";
 import Portis from "@portis/web3";
+import Squarelink from "squarelink";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
@@ -669,7 +670,13 @@ export default {
       portis : {
         package: Portis, // required
         options: {
-          id: "2c866dc7-5daa-4ebd-8e66-e8cdbdfbe23b" // required
+          id: process.env.VUE_APP_PORTIS_ID // required
+        }
+      },
+      squarelink: {
+        package: Squarelink, // required
+        options: {
+          id: process.env.VUE_APP_SQUARELINK_KEY // required
         }
       }
     };
@@ -688,50 +695,10 @@ export default {
     });
     if (this.web3Connect.cachedProvider) {
       this.connectWallet();
-
-      /*var addressWallet = this.web3.currentProvider.selectedAddress;
-      this.addressWallet =
-        addressWallet.substr(0, 4) +
-        "..." +
-        addressWallet.substr(addressWallet.length - 4, 4);
-      this.isConnect = true;
-      window.web3 = new Web3(window.web3.currentProvider);
-
-      await this.INIT_APP(this.web3);
-
-      this.selectWallet(this.data[0]);
-      await this.LOAD_PROVIDER_LIQUIDITY_RESERVES();
-      //await this.getProviderReserves();
-      console.log("provider liquidity reserves");
-      console.log(this.providerLiquidityReserves);
-      console.log("provider liquidity reserves details");
-      console.log(this.providerReservesDetails);*/
     }
     else {
       this.selectWallet(this.data[0]);
     }
-    /*if (this.web3.currentProvider.selectedAddress) {
-      var addressWallet = this.web3.currentProvider.selectedAddress;
-      this.addressWallet =
-        addressWallet.substr(0, 4) +
-        "..." +
-        addressWallet.substr(addressWallet.length - 4, 4);
-      this.isConnect = true;
-      window.web3 = new Web3(window.web3.currentProvider);
-
-      await this.INIT_APP(this.web3);
-
-      this.selectWallet(this.data[0]);
-      await this.LOAD_PROVIDER_LIQUIDITY_RESERVES();
-      //await this.getProviderReserves();
-      console.log("provider liquidity reserves");
-      console.log(this.providerLiquidityReserves);
-      console.log("provider liquidity reserves details");
-      console.log(this.providerReservesDetails);
-    }
-    else{
-      this.selectWallet(this.data[0]);
-    }*/
   },
   computed: {
     ...mapState("ContractController", [
@@ -903,46 +870,6 @@ export default {
       "SET_PROVIDER_LIQUIDITY_RESERVE"
     ]),
     async connectWallet() {
-      /*if (window.ethereum) {
-        window.web3 = new Web3(window.ethereum);
-        try {
-          window.ethereum.enable().then(addressWallet => {
-            this.INIT_APP(window.web3)
-            .then(result=>{
-              console.log(result)
-              this.LOAD_PROVIDER_LIQUIDITY_RESERVES();  
-            })
-            this.addressWallet =
-              addressWallet[0].substr(0, 4) +
-              "..." +
-              addressWallet[0].substr(addressWallet[0].length - 4, 4);
-            console.log(this.addressWallet);
-            this.isConnect = true;
-            window.web3.eth
-              .getBalance(window.web3.currentProvider.selectedAddress)
-              .then(coins => {
-                this.walletAssetBalance = coins;
-              });
-          });
-        } catch (error) {
-          console.log(error);
-          window.web3 = new Web3(
-            new Web3.providers.HttpProvider(
-              "https://rinkeby.infura.io/v3/816cc7a6308448dbbaf46ac5488507cf"
-            )
-          );
-          this.INIT_APP(window.web3);
-        }
-      } else if (window.web3) {
-        console.log("Running legacy web3 provider");
-        //window.web3 = new Web3(web3.currentProvider);
-        //this.INIT_APP(window.web3);
-      } else {
-        console.log(
-          "Non-Ethereum browser detected. You should consider trying MetaMask!"
-        );
-      }*/
-
       const provider = await this.web3Connect.connect();
 
       this.web3 = new Web3(provider);
