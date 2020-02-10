@@ -29,10 +29,28 @@
                     <template v-slot:button-content>
                       <span class="text-white">{{ addressWallet }}</span>
                     </template>
-                    <b-dropdown-item v-clipboard="account" @click="statusCoppy" class="item-option">Copy Address</b-dropdown-item>
-                    <b-dropdown-item @click="compatibilityMode" class="item-option">Compatibility Mode: {{mode ? 'On' : 'Off'}}</b-dropdown-item>
-                    <b-dropdown-item @click="openEtherscan(account)" class="item-option">Open in Etherscan</b-dropdown-item>
-                    <b-dropdown-item @click="disconnectWallet" class="item-option">Disconnect Wallet</b-dropdown-item>
+                    <b-dropdown-item
+                      v-clipboard="account"
+                      @click="statusCoppy"
+                      class="item-option"
+                      >Copy Address</b-dropdown-item
+                    >
+                    <b-dropdown-item
+                      @click="compatibilityMode"
+                      class="item-option"
+                      >Compatibility Mode:
+                      {{ mode ? "On" : "Off" }}</b-dropdown-item
+                    >
+                    <b-dropdown-item
+                      @click="openEtherscan(account)"
+                      class="item-option"
+                      >Open in Etherscan</b-dropdown-item
+                    >
+                    <b-dropdown-item
+                      @click="disconnectWallet"
+                      class="item-option"
+                      >Disconnect Wallet</b-dropdown-item
+                    >
                   </b-dropdown>
                   <!-- <div @click="toggleShowOption" class="p-2 bd-highlight bg-dark wallet-address" role="button">
                     <div class="text-white">{{ addressWallet }}</div>
@@ -70,14 +88,28 @@
                 <b-col md="2" class="pdr-0 pt-15">
                   <div class="est-content">
                     <div class="title-es-content">EST PORTFOLIO USD VALUE:</div>
-                    <div class="monney">{{ estPortfolio + estEarnings | formatMoney }}</div>
+                    <div class="monney">
+                      {{ (estPortfolio + estEarnings) | formatMoney }}
+                    </div>
                   </div>
                   <div class="est-content">
                     <div class="title-es-content">EST USD EARNINGS 24 hr:</div>
-                    <div class="monney mb-20">{{ estEarnings | formatMoney }}</div>
+                    <div class="monney mb-20">
+                      {{ estEarnings | formatMoney }}
+                    </div>
                     <div class="title-es-content">CHANGE 24hr:</div>
-                    <div v-if="(estPortfolio + estEarnings) != 0" class="change-number">+{{ (totalChange24h * 100) / (estPortfolio + estEarnings) | formatPercent }}</div>
-                    <div v-else class="change-number">+{{ totalChange24h | formatPercent}}</div>
+                    <div
+                      v-if="estPortfolio + estEarnings != 0"
+                      class="change-number"
+                    >
+                      +{{
+                        ((totalChange24h * 100) / (estPortfolio + estEarnings))
+                          | formatPercent
+                      }}
+                    </div>
+                    <div v-else class="change-number">
+                      +{{ totalChange24h | formatPercent }}
+                    </div>
                   </div>
                   <div class="est-content">
                     <div class="float-left mr-30">
@@ -112,7 +144,9 @@
                               </div>
                               <div class="content-mid">
                                 {{ item.total | formatNumberReturnZero }}
-                                <div class="cost">{{ item.estUSD | formatMoney }}</div>
+                                <div class="cost">
+                                  {{ item.estUSD | formatMoney }}
+                                </div>
                               </div>
                               <div class="content-mid">
                                 {{ item.change24h }}
@@ -213,10 +247,9 @@
                                             row.item.lockingPeriod.toNumber()
                                           ) | formatDate
                                         }}
-
                                       </div>
                                     </template>
-                                      <template v-slot:cell(createdAt)="row">
+                                    <template v-slot:cell(createdAt)="row">
                                       <div class="value-change float-left">
                                         {{
                                           timestampToDate(
@@ -226,11 +259,12 @@
                                       </div>
                                     </template>
                                     <template v-slot:cell(earned)="row">
-                                      <div class="value-change float-left pdr-10">
+                                      <div
+                                        class="value-change float-left pdr-10"
+                                      >
                                         + {{ row.item.earned }}
-
                                       </div>
-                                     <div
+                                      <div
                                         class="value-change float-left percent"
                                       >
                                         {{
@@ -243,29 +277,37 @@
                                       </div>
                                     </template>
                                     <template v-slot:cell(deposited)="row">
-                                      <div class="value-change float-left pdr-10">
-                                      {{ row.item.deposited | formatNumberReturnZero }} {{selectedAsset.name}}
+                                      <div
+                                        class="value-change float-left pdr-10"
+                                      >
+                                        {{
+                                          row.item.deposited
+                                            | formatNumberReturnZero
+                                        }}
+                                        {{ selectedAsset.name }}
                                       </div>
                                     </template>
                                     <template v-slot:cell(lockingPrice)="row">
                                       <div class="value-change float-left">
-                                        {{row.item.lockingPricePosition.toNumber() ? '+' : '-'}}
-                                        {{ row.item.lockingPrice | formatMoney }}
+                                        {{
+                                          row.item.lockingPricePosition.toNumber()
+                                            ? "+"
+                                            : "-"
+                                        }}
+                                        {{
+                                          row.item.lockingPrice | formatMoney
+                                        }}
                                       </div>
                                     </template>
                                     <template v-slot:cell(est_USD_value)="row">
                                       <div class="value-change float-left">
+
                                         {{
                                           (row.item.deposited > 0 &&
-                                          priceCoin[
-                                            `${item.name}`
-                                          ].USD
+                                          priceCoin[`${item.name}`].USD
                                             ? row.item.deposited *
-                                              priceCoin[
-                                                `${item.name}`
-                                              ].USD
-                                            : 0)
-                                          | formatMoney
+                                              priceCoin[`${item.name}`].USD
+                                            : 0) | formatMoney
                                         }}
                                       </div>
                                     </template>
@@ -313,7 +355,9 @@
         <b-form v-if="isShow == 'form-add'">
           <b-form-group
             class="text-label text-left"
-            :label="`AVAILABLE ${selectedAsset ? selectedAsset.name : ''} BALANCE`"
+            :label="
+              `AVAILABLE ${selectedAsset ? selectedAsset.name : ''} BALANCE`
+            "
             label-for="walletAssetBalance"
           >
             <b-form-input
@@ -391,7 +435,7 @@
             :is-dark="true"
             :is-date-picker="true"
             :date-format="'dd/mm/yyyy'"
-            :disabledDates="['beforeToday',dateNow]"
+            :disabledDates="['beforeToday', dateNow]"
             v-on:choseDay="clickDay"
           ></FunctionalCalendar>
           <b-button class="btn-cancel" @click="backForm()">
@@ -411,7 +455,7 @@
       <div class="head-modal">
         <b-img src="/img/dai.svg"></b-img>
         <span class="title-popup">
-          CLAIM {{ selectedAsset ? selectedAsset.name : '' }} RESERVE
+          CLAIM {{ selectedAsset ? selectedAsset.name : "" }} RESERVE
         </span>
       </div>
       <div class="content-modal content-modal-claim">
@@ -424,7 +468,7 @@
             <b-form-input
               class="value-available"
               type="text"
-              :value="`${ selectedReserve.totalBalance }`"
+              :value="`${selectedReserve.totalBalance}`"
               readonly
             ></b-form-input>
           </b-form-group>
@@ -440,7 +484,10 @@
               placeholder="0.00"
             >
             </b-form-input>
-            <b-button @click="maxClaimableAmount(selectedReserve.totalBalance)" class="btn-position">
+            <b-button
+              @click="maxClaimableAmount(selectedReserve.totalBalance)"
+              class="btn-position"
+            >
               MAX
             </b-button>
           </b-form-group>
@@ -461,7 +508,12 @@
               </div>
               <div>
                 <label>Total % Gains:</label>
-                <span class="percent">{{ selectedReserve.earned * 100 / selectedReserve.totalBalance }}%</span>
+                <span class="percent"
+                  >{{
+                    (selectedReserve.earned * 100) /
+                      selectedReserve.totalBalance
+                  }}%</span
+                >
               </div>
             </div>
           </b-form-group>
@@ -608,7 +660,7 @@ export default {
           bottom: 0,
           show: false,
           timeline: {
-            show: false
+            show: true
           }
         },
         xAxis: {
@@ -616,14 +668,14 @@ export default {
           data: []
         },
         yAxis: {
-          min: 1,
+          min: 0.25,
           show: false
         },
         series: [
           {
-            showSymbol: false,
+            showSymbol: true,
             type: "line",
-            data: [55, 72, 84, 48, 2000, 62, 500, 75, 94, 1011, 127, 118, 100]
+            data:  chartdata
           }
         ],
         title: {
@@ -999,6 +1051,7 @@ export default {
         console.log(reserve.asset);
         switch (reserve.asset.toLowerCase()) {
           case this.data[0].erc20Token.toLowerCase():
+          chartdata.push(parseFloat(reserve.deposited))
             reserve.address = this.providerLiquidityReserves[key];
             reserve.assetSymbol = "DAI";
             this.data[0].total += parseFloat(reserve.totalBalance);
@@ -1022,6 +1075,7 @@ export default {
             }
             break;
           case this.data[1].erc20Token.toLowerCase():
+          chartdata.push(parseFloat(reserve.deposited))
             reserve.address = this.providerLiquidityReserves[key];
             reserve.assetSymbol = "USDC";
             this.data[1].total += parseFloat(reserve.totalBalance);
@@ -1045,6 +1099,7 @@ export default {
             }
             break;
           case this.data[2].erc20Token.toLowerCase():
+            chartdata.push(parseFloat(reserve.deposited))
             reserve.address = this.providerLiquidityReserves[key];
             reserve.assetSymbol = "ETH";
             this.data[2].total += parseFloat(reserve.totalBalance);
@@ -1068,6 +1123,7 @@ export default {
             }
             break;
           case this.data[3].erc20Token.toLowerCase():
+            chartdata.push(parseFloat(reserve.deposited))
             reserve.address = this.providerLiquidityReserves[key];
             reserve.assetSymbol = "REP";
             this.data[3].total += parseFloat(reserve.totalBalance);
@@ -1091,6 +1147,7 @@ export default {
             }
             break;
           case this.data[4].erc20Token.toLowerCase():
+          chartdata.push(parseFloat(reserve.deposited))
            reserve.assetSymbol = "WBTC";
             reserve.address = this.providerLiquidityReserves[key];
             this.data[4].total += parseFloat(reserve.totalBalance);
@@ -1244,4 +1301,8 @@ export default {
     }
   }
 };
+
+let chartdata = []
+
+
 </script>
