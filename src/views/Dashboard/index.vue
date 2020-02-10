@@ -473,9 +473,9 @@ import { mapActions, mapState, mapMutations } from "vuex";
 import Web3 from "web3";
 import Web3Connect from "web3connect";
 import Portis from "@portis/web3";
-import Fortmatic from "fortmatic";
 import Squarelink from "squarelink";
 import Authereum from "authereum";
+import Torus from "@toruslabs/torus-embed";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
@@ -675,12 +675,6 @@ export default {
           id: process.env.VUE_APP_PORTIS_ID // required
         }
       },
-      fortmatic: {
-        package: Fortmatic, // required
-        options: {
-          key: process.env.FORTMATIC_KEY // required
-        }
-      },
       squarelink: {
         package: Squarelink, // required
         options: {
@@ -690,6 +684,19 @@ export default {
       authereum: {
         package: Authereum, // required
         options: {}
+      },
+      torus: {
+        package: Torus, // required
+        options: {
+          enableLogging: false, // optional
+          buttonPosition: "bottom-left", // optional
+          buildEnv: "production", // optional
+          showTorusButton: true, // optional
+          enabledVerifiers: {
+            // optional
+            google: false // optional
+          }
+        }
       }
     };
 
