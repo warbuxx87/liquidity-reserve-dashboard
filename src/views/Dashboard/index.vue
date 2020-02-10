@@ -474,6 +474,7 @@ import Web3 from "web3";
 import Web3Connect from "web3connect";
 import Portis from "@portis/web3";
 import Squarelink from "squarelink";
+import Authereum from "authereum";
 import Torus from "@toruslabs/torus-embed";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
@@ -679,6 +680,10 @@ export default {
         options: {
           id: process.env.VUE_APP_SQUARELINK_KEY // required
         }
+      },
+      authereum: {
+        package: Authereum, // required
+        options: {}
       },
       torus: {
         package: Torus, // required
