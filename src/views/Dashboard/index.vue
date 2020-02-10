@@ -477,6 +477,7 @@ import Squarelink from "squarelink";
 import Authereum from "authereum";
 import Torus from "@toruslabs/torus-embed";
 import WalletConnectProvider from "@walletconnect/web3-provider";
+import Fortmatic from "fortmatic";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
@@ -703,6 +704,12 @@ export default {
         package: WalletConnectProvider, // required
         options: {
           infuraId: process.env.VUE_APP_INFURA_ID // required
+        }
+      },
+      fortmatic: {
+        package: Fortmatic, // required
+        options: {
+          key: process.env.VUE_APP_FORTMATIC_KEY // required
         }
       }
     };
