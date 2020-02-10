@@ -476,6 +476,7 @@ import Portis from "@portis/web3";
 import Squarelink from "squarelink";
 import Authereum from "authereum";
 import Torus from "@toruslabs/torus-embed";
+import WalletConnectProvider from "@walletconnect/web3-provider";
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
@@ -696,6 +697,12 @@ export default {
             // optional
             google: false // optional
           }
+        }
+      },
+      walletconnect: {
+        package: WalletConnectProvider, // required
+        options: {
+          infuraId: process.env.VUE_APP_INFURA_ID // required
         }
       }
     };
