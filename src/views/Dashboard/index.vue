@@ -493,8 +493,10 @@ import iconComment from '../../components/Icons/comment'
 import { FunctionalCalendar } from "vue-functional-calendar";
 import MiningTransaction from "../../components/widgets/MiningTransaction";
 import accounting from "accounting";
-
+import { ParaSwap } from "paraswap";
 const currentVersion = require("../../../package.json").version;
+
+const paraSwap = new ParaSwap(1, 'https://paraswap.io/api/v1');
 const moment = require("moment");
 
 export default {
@@ -684,6 +686,12 @@ export default {
     };
   },
   async created() {
+    const tokens = await paraSwap.getTokens();
+    const srcToken = '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'; //ETH
+    const destToken = '0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359'; //DAI
+    const srcAmount = '1000000000000000000'; //The source amount multiplied by its decimals: 10 ** 18 here
+    const priceRoute = await paraSwap.getRate(srcToken, destToken, srcAmount);
+    console.log(tokens,priceRoute)
     this.dateNow = moment().format('DD/MM/YYYY');
     await this.GET_PRICE_COIN();
     if((window.web3.currentProvider.selectedAddress) && (localStorage.getItem("isConnect")=="true"))  {
