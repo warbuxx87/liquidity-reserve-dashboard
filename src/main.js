@@ -5,6 +5,7 @@ import Echarts from "vue-echarts";
 import "echarts/lib/chart/bar";
 import "echarts/lib/component/title";
 import "echarts/lib/chart/line";
+import 'echarts/lib/component/tooltip'
 import BootstrapVue from "bootstrap-vue";
 import router from "./router";
 import FunctionalCalendar from "vue-functional-calendar";

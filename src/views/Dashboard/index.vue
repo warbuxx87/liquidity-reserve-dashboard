@@ -673,6 +673,11 @@ export default {
         }
       ],
       chartOptionsLine: {
+        tooltip: {
+           formatter: function (data) {
+            return data.value
+          }
+        },
         grid: {
           left: 0,
           top: 0,
@@ -681,20 +686,23 @@ export default {
           show: false,
           timeline: {
             show: false
-          }
+          }, 
         },
+      
         xAxis: {
           show: false,
           data: []
         },
         yAxis: {
           min: 1,
-          show: false
+          show: false,
+          type: 'value'
         },
         series: [
           {
-            showSymbol: false,
+            showSymbol: true,
             type: "line",
+            showAllSymbol : true,
             data: []
           }
         ],
@@ -1246,6 +1254,11 @@ export default {
       this.data.some( function(item) {
           if(_this.selectedAsset.erc20Token==item.erc20Token){
                _this.chartOptionsLine = {
+                tooltip: {
+                    formatter: function (data) {
+                      return data.value
+                    }
+                },
                 grid: {
                   left: 0,
                   top: 0,
@@ -1359,6 +1372,11 @@ export default {
     async selectWallet(item)  {
       this.selectedAsset = item;
       this.chartOptionsLine = {
+        tooltip: {
+          formatter: function (data) {
+            return data.value
+          }
+        },
         grid: {
           left: 0,
           top: 0,
@@ -1381,6 +1399,7 @@ export default {
           {
             showSymbol: true,
             type: "line",
+            showAllSymbol : true,
             data: item.chartdata
           }
         ],
