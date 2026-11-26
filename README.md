@@ -1,3 +1,23 @@
+# Liquidity Reserves Dashboard
+
+> Vue.js dashboard for creating and managing on-chain liquidity reserves, with live contract events and ECharts analytics.
+
+<p>
+<img src="https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue.js" />
+<img src="https://img.shields.io/badge/web3.js-F16822?style=flat-square&logo=web3dotjs&logoColor=white" alt="web3.js" />
+<img src="https://img.shields.io/badge/ECharts-AA344D?style=flat-square&logo=apacheecharts&logoColor=white" alt="ECharts" />
+<img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap" />
+<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+<img src="https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white" alt="Nginx" />
+</p>
+
+**About this repo:** Built at Alkemi in 2020 by Haythem Sellami, me (54 commits), Lieu Nguyen and Ben Cooper. It uses Vuex state, contract event listeners, Cypress e2e and Jest unit tests, and Docker/Nginx deploys. The original README follows.
+
+---
+
+<details open>
+<summary><b>Original README</b></summary>
+
 # Alkemi | Liquidity Reserves Dashboard
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?cacheSeconds=2592000) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Built with Vue.js](https://img.shields.io/badge/Vue.js-black?style=flat&logo=vue.js)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/42139840/Switchboard) [![Built on Ethereum](https://img.shields.io/badge/web3.js-blue?style=flat&logo=ethereum)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/42139840/Switchboard) [![Twitter: AlkemiOfficial](https://img.shields.io/twitter/follow/AlkemiOfficial.svg?style=social)](https://twitter.com/AlkemiOfficial)
@@ -119,3 +139,6 @@ This project is [MIT](https://opensource.org/licenses/MIT) licensed.
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
+
+
+</details>
